@@ -1,0 +1,7 @@
+# screenshots and scratch output from the test scripts
+test/*.png
+test/t_dbg*.py
+__pycache__/
+*.pyc
+# build copy used by the tests; index.html at the root is the published game
+dist/

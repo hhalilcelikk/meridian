@@ -1,0 +1,21 @@
+async def run(pg):
+    async def ev(js): return await pg.evaluate(js)
+    p0 = await ev("[__M.G.p.x, __M.G.p.y]")
+    await pg.mouse.click(820, 470); await pg.wait_for_timeout(2500)
+    p1 = await ev("[__M.G.p.x, __M.G.p.y, __M.G.p.path ? __M.G.p.path.length : null]")
+    print('click-walk', [round(v,2) for v in p0], '->', [round(v,2) if v is not None else v for v in p1])
+    await pg.keyboard.down('KeyA'); await pg.wait_for_timeout(800); await pg.keyboard.up('KeyA')
+    p2 = await ev("[__M.G.p.x, __M.G.p.y]"); print('key-walk ->', [round(v,2) for v in p2])
+    await ev("(()=>{['twigs','flint'].forEach(id=>__M.invAdd(id,3));})()")
+    await pg.keyboard.press('KeyC'); await pg.wait_for_timeout(200)
+    print('tab', await ev("__M.G.tab"))
+    # click the first recipe row (axe) in the panel
+    await pg.mouse.click(250, 190); await pg.wait_for_timeout(200)
+    print('axe count', await ev("__M.invCount('axe')"), 'toasts', await ev("JSON.stringify(__M.G.toasts.map(t=>t.s))"))
+    await pg.keyboard.press('Escape'); await pg.keyboard.press('Digit1'); await pg.keyboard.press('Digit1'); await pg.wait_for_timeout(200)
+    print('equipped', await ev("JSON.stringify(__M.G.eq.hand)"))
+    # real-time soak through dusk into night: count frames
+    await ev("__M.G.t = 0.66; window.__fr=0; (function f(){ window.__fr++; requestAnimationFrame(f); })();")
+    await pg.mouse.move(300, 300); await pg.wait_for_timeout(8000)
+    fr = await ev("window.__fr"); print('real-time fps over 8s:', round(fr/8, 1), 'night', await ev("__M.G.night"), 'hollows', await ev("__M.G.ents.filter(e=>e.type==='hollow').length"))
+    await pg.screenshot(path='/home/claude/game/test/i_night_live.png')
